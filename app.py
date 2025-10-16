@@ -1,4 +1,23 @@
 import streamlit as st
+
+# 🧰 FIX: Prevent WebViewer crashes (localStorage issue)
+st.set_page_config(page_title="Student Reminder System", layout="wide", page_icon="📚")
+st.markdown("""
+    <script>
+        try {
+            window.localStorage.getItem('machineId');
+        } catch (e) {
+            console.warn('localStorage blocked in WebView');
+            window.localStorage = {
+                getItem: function() { return null; },
+                setItem: function() {},
+                removeItem: function() {}
+            };
+        }
+    </script>
+""", unsafe_allow_html=True)
+
+# Continue with the rest of your imports
 import pandas as pd
 import plotly.graph_objects as go
 import calendar
